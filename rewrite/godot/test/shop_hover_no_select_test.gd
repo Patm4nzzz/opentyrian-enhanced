@@ -1,17 +1,10 @@
-## Shop purchase list (MENU_UPGRADE_SUB): the hover only changes the selection
-## once the pointer has rested on a row (shop.gd:HOVER_DWELL_MS).
+## Shop purchase list (MENU_UPGRADE_SUB): hovering a row never changes the
+## selection, only a click does.
 ##
-## Owner's bug (recording of 2026-10-20, Rear Gun): moving from "Heavy Guided
-## Bombs" down-left to the power arrows crossed the "None" row of the choices
-## column (170 < x < 308) for a few milliseconds; the hover made it the
-## selection (gun refunded, hatch closed, arrows gone) and it stayed there
-## since nothing is hovered outside the column.
+## Owner's bug: passing the pointer over a weapon fitted it (money, power
+## arrows, demo) without any click; crossing "None" on the way to the power
+## arrows even refunded the gun and hid the arrows.
 extends GdUnitTestSuite
-
-## shop.gd:HOVER_DWELL_MS.
-const DWELL_MS := 150
-
-var _now := 1000
 
 
 func before() -> void:
@@ -73,8 +66,6 @@ func _open_front_gun_list() -> Node:
 	shop.handle_action(TyrianControls.ACCEPT)
 	shop.handle_action(TyrianControls.DOWN)
 	shop.handle_action(TyrianControls.ACCEPT)
-	# set(): on a shop without the dwell, the test fails on behavior, not on a script error.
-	shop.set("hover_clock", func() -> int: return _now)
 	TyrianMouse.inactive = false
 	return shop
 
@@ -83,23 +74,36 @@ func _sel(shop: Node) -> int:
 	return int(shop._state["sel"])
 
 
-func test_hover_applies_after_dwell() -> void:
+func _click(x: float, y: float) -> InputEventMouseButton:
+	var ev := InputEventMouseButton.new()
+	ev.position = Vector2(x, y)
+	ev.button_index = MOUSE_BUTTON_LEFT
+	ev.pressed = true
+	return ev
+
+
+func test_hover_never_selects() -> void:
 	var shop: Node = await _open_front_gun_list()
 	assert_int(int(shop._state["menu"])).is_equal(shop.MENU_UPGRADE_SUB)
 	var done: int = int(shop._state["menu_choices"])
 	var start := _sel(shop)
 	var target := 3 if start == 2 else 2
 	assert_int(target).is_less(done)
-	_now = 1000
 	shop.handle_mouse(_motion(220, _row_y(target)))
-	assert_int(_sel(shop)).override_failure_message("hover applied before the dwell").is_equal(start)
-	_now = 1000 + DWELL_MS - 1
 	shop.handle_mouse(_motion(221, _row_y(target)))
-	assert_int(_sel(shop)).is_equal(start)
-	# Pointer at rest on the row: applied by _process, no further movement needed.
-	_now = 1000 + DWELL_MS
-	await get_tree().process_frame
-	assert_int(_sel(shop)).override_failure_message("hover not applied after the dwell").is_equal(target)
+	for i in 30:
+		await get_tree().process_frame
+	assert_int(_sel(shop)).override_failure_message("hovering selected the row").is_equal(start)
+
+
+func test_click_selects() -> void:
+	var shop: Node = await _open_front_gun_list()
+	var start := _sel(shop)
+	var target := 3 if start == 2 else 2
+	shop.handle_mouse(_motion(220, _row_y(target)))
+	shop.handle_mouse(_click(220, _row_y(target)))
+	assert_int(_sel(shop)).override_failure_message("click did not select the row").is_equal(target)
+	assert_int(int(shop._state["menu"])).is_equal(shop.MENU_UPGRADE_SUB)
 
 
 ## The owner's gesture: on a gun, the pointer leaves the column down-left
@@ -110,33 +114,12 @@ func test_crossing_a_row_on_the_way_to_the_power_arrows_keeps_the_gun() -> void:
 	var done: int = int(shop._state["menu_choices"])
 	var start := _sel(shop)
 	var gun := 3 if start == 2 else 2
-	_now = 1000
-	shop.handle_mouse(_motion(220, _row_y(gun)))
-	_now += DWELL_MS
-	await get_tree().process_frame
+	shop.handle_mouse(_click(220, _row_y(gun)))
 	assert_int(_sel(shop)).is_equal(gun)
-	# Swept through every lower row in a few ms, then out of the column.
 	for row in range(gun + 1, done + 1):
-		_now += 10
 		shop.handle_mouse(_motion(200, _row_y(row)))
-	_now += 10
 	shop.handle_mouse(_motion(160, 155))
-	_now += 10
 	shop.handle_mouse(_motion(126, 158))
-	_now += 5000
 	await get_tree().process_frame
 	assert_int(_sel(shop)).override_failure_message("a row crossed in passing became the selection").is_equal(gun)
 	assert_int(int(shop._state["menu"])).is_equal(shop.MENU_UPGRADE_SUB)
-
-
-## The keyboard takes over (mouseInactive): a pending hover is dropped.
-func test_key_drops_pending_hover() -> void:
-	var shop: Node = await _open_front_gun_list()
-	var start := _sel(shop)
-	var target := 3 if start == 2 else 2
-	_now = 1000
-	shop.handle_mouse(_motion(220, _row_y(target)))
-	TyrianMouse.inactive = true
-	_now += 5000
-	await get_tree().process_frame
-	assert_int(_sel(shop)).is_equal(start)
