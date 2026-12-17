@@ -11,12 +11,13 @@ version, whose `README.md` describes different keys and options.
 ### Downloads
 
 Each release (current: [v1.0-rc2](https://github.com/Patm4nzzz/opentyrian-enhanced/releases/tag/v1.0-rc2))
-offers five files; the version is part of each name:
+offers six files; the version is part of each name:
 
 | File | Size (v1.0-rc2) | Content |
 |---|---:|---|
 | `OpenTyrian2000-Enhanced-<version>-windows-x86_64.zip` | 708.9 MB | Windows, full (with HD (AI) art) |
 | `OpenTyrian2000-Enhanced-<version>-linux-x86_64.tar.gz` | 688.7 MB | Linux / Steam Deck, full |
+| `OpenTyrian2000-Enhanced-<version>-macos-universal.zip` | 732.2 MB | macOS (Intel and Apple Silicon), full, experimental |
 | `OpenTyrian2000-Enhanced-<version>-windows-x86_64-lite.zip` | 201.7 MB | Windows, without `upscaled/` |
 | `OpenTyrian2000-Enhanced-<version>-linux-x86_64-lite.tar.gz` | 190.1 MB | Linux / Steam Deck, without `upscaled/` |
 | `OpenTyrian2000-Enhanced-<version>-hd-pack.zip` | 506.2 MB | `upscaled/` alone, for a lite download |

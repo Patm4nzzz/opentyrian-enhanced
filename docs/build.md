@@ -226,20 +226,20 @@ scripts/package.sh --lite --hd-pack  # lite packages (without upscaled/) + separ
 ```
 
 **Version and archive names.** The single source of the version is `application/config/version` in
-`godot/project.godot` (`v1.0-rc1`), shown at the bottom left of the title screen. `package.sh` checks
+`godot/project.godot` (`v1.0-rc2`), shown at the bottom left of the title screen. `package.sh` checks
 that the Windows `file_version` / `product_version` of `godot/export_presets.cfg` follow it as four
-numbers, major.minor.patch.rc (`v1.0-rc1` → `1.0.0.1`; a final `v1.0` would be `1.0.0.0`), and names
-the archives after it: `OpenTyrian2000-Enhanced-v1.0-rc1-windows-x86_64.zip`, `…-linux-x86_64.tar.gz`,
-`…-windows-x86_64-lite.zip`, `…-linux-x86_64-lite.tar.gz` and `…-hd-pack.zip` (the folder inside stays
-`OpenTyrian2000-Enhanced/`). The Cargo workspace carries the same version in semver form (`1.0.0-rc.1`).
-A release attaches these five files.
+numbers, major.minor.patch.rc (`v1.0-rc2` → `1.0.0.2`; a final `v1.0` would be `1.0.0.0`), and names
+the archives after it: `OpenTyrian2000-Enhanced-v1.0-rc2-windows-x86_64.zip`, `…-linux-x86_64.tar.gz`,
+`…-macos-universal.zip`, `…-windows-x86_64-lite.zip`, `…-linux-x86_64-lite.tar.gz` and `…-hd-pack.zip` (the folder inside stays
+`OpenTyrian2000-Enhanced/`). The Cargo workspace carries the same version in semver form (`1.0.0-rc.2`).
+A release attaches these six files.
 
 Lite variant (`--lite`): same export, without
-`upscaled/`, in `build/{windows,linux}-lite/`; archives `…-windows-x86_64-lite.zip` (197.1 MB = 188 MiB) and
-`…-linux-x86_64-lite.tar.gz` (185.5 MB = 177 MiB), measured on v1.0-rc1
+`upscaled/`, in `build/{windows,linux}-lite/`; archives `…-windows-x86_64-lite.zip` (201.7 MB = 192 MiB) and
+`…-linux-x86_64-lite.tar.gz` (190.1 MB = 181 MiB), measured on v1.0-rc2
 (MB = 10^6 bytes, the size a browser shows; MiB = 2^20 bytes).
 The HD archive is then not
-downloaded. `--hd-pack` adds `build/hd-pack/OpenTyrian2000-Enhanced-v1.0-rc1-hd-pack.zip` (506.5 MB = 483 MiB:
+downloaded. `--hd-pack` adds `build/hd-pack/OpenTyrian2000-Enhanced-v1.0-rc2-hd-pack.zip` (506.2 MB = 483 MiB:
 `upscaled/` and `HD-PACK-README.txt`), to be unzipped into the game folder. Without the pack, HD (AI)
 is not offered; a saved HD (AI) choice is displayed and rendered as Original, with a
 warning in the log.
@@ -251,8 +251,8 @@ exports the presets of `godot/export_presets.cfg`, then assembles
 library (`tyrian_godot.dll` mingw cross-built / `libtyrian_godot.so`),
 `data/` (Tyrian 2000 data, plus `midi/NN-*.mid` and `soundfont.sf2` for the MIDI music),
 `COPYING`, `DATA-NOTICES.txt` and `upscaled/` (verified HD archive, always included).
-Archives: `OpenTyrian2000-Enhanced-v1.0-rc1-windows-x86_64.zip` (703.8 MB = 671 MiB with HD) and
-`OpenTyrian2000-Enhanced-v1.0-rc1-linux-x86_64.tar.gz` (683.2 MB = 652 MiB with HD), measured on v1.0-rc1. The exported game
+Archives: `OpenTyrian2000-Enhanced-v1.0-rc2-windows-x86_64.zip` (708.9 MB = 676 MiB with HD) and
+`OpenTyrian2000-Enhanced-v1.0-rc2-linux-x86_64.tar.gz` (688.7 MB = 657 MiB with HD), measured on v1.0-rc2. The exported game
 looks for `data/` and `upscaled/` next to the executable.
 
 Launch tests in a clean folder:
@@ -261,11 +261,11 @@ Launch tests in a clean folder:
 # Windows: extraction into %TEMP%\ot-clean-<date>\, reduced environment
 # (no dev PATH/TYRIAN_DATA/CARGO), launch, screenshots.
 powershell -ExecutionPolicy Bypass -File rewrite\scripts\test-package-windows.ps1 `
-  -Zip build\windows\OpenTyrian2000-Enhanced-v1.0-rc1-windows-x86_64.zip -Out docs\screenshots\export
+  -Zip build\windows\OpenTyrian2000-Enhanced-v1.0-rc2-windows-x86_64.zip -Out docs\screenshots\export
 ```
 ```bash
 # Linux: extraction into /tmp, env -i, xvfb-run.
-mkdir /tmp/clean && tar -xzf build/linux/OpenTyrian2000-Enhanced-v1.0-rc1-linux-x86_64.tar.gz -C /tmp/clean
+mkdir /tmp/clean && tar -xzf build/linux/OpenTyrian2000-Enhanced-v1.0-rc2-linux-x86_64.tar.gz -C /tmp/clean
 cd /tmp/clean/OpenTyrian2000-Enhanced && env -i HOME=/tmp/clean PATH=/usr/bin:/bin \
   xvfb-run -a -s "-screen 0 1280x800x24" ./OpenTyrian2000-Enhanced.x86_64 --rendering-driver opengl3 \
   -- --capture=menu:/tmp/clean/title.png:30
@@ -302,7 +302,7 @@ The job runs, on the runner:
      used by the CI);
    - export of the **`macOS`** preset (`godot/export_presets.cfg`): universal binary (x86_64 + arm64),
      bundle identifier `com.tyrian-enhanced.opentyrian2000`, `CFBundleShortVersionString` 1.0.0 and
-     `CFBundleVersion` 1.0.0.1 (checked against `application/config/version`, like the Windows fields),
+     `CFBundleVersion` 1.0.0.2 (checked against `application/config/version`, like the Windows fields),
      icon `godot/icon/tyrian2000.icns` (made from `tyrian2000.ico`), Retina (`display/high_res`), category
      arcade games, built-in ad-hoc signing, notarization off, no microphone/camera/location/network
      entitlement nor usage description, no sandbox (gamepads need no entitlement). A universal or arm64
@@ -314,7 +314,7 @@ The job runs, on the runner:
      (`codesign --force --deep --sign - --entitlements packaging/macos/entitlements.plist`; the only
      entitlement is `disable-library-validation`, which Godot requires to load a GDExtension in an ad-hoc
      signed app), checked by `codesign --verify --deep --strict` and `lipo -info` (both architectures);
-   - `ditto -c -k --keepParent` → `build/macos/OpenTyrian2000-Enhanced-v1.0-rc1-macos-universal.zip`;
+   - `ditto -c -k --keepParent` → `build/macos/OpenTyrian2000-Enhanced-v1.0-rc2-macos-universal.zip`;
 4. `scripts/test-package-macos.sh`: extraction by `ditto` into a blank folder, signature and `lipo`
    checks, then without display: startup (`--headless --quit-after`), startup with `--hd-sprites` (the
    bundle's HD images must be found), **strict replay** of `golden/e1-tyrian-autopilot.gm` inside the

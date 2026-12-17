@@ -11,7 +11,7 @@
 # (cargo test, strict parity, gdUnit4, interface regression, native Windows
 # exe); CI only runs on demand (workflow_dispatch). Release tags no longer
 # start it: releases are built and tested locally, then published by hand
-# with the release notes and all five archives. The windows-native job and
+# with the release notes and all six archives. The windows-native job and
 # the experimental macos job run with the others on each dispatch: the
 # repository is public since 2026-10-20, so standard GitHub-hosted runners
 # (Windows and macOS included) no longer consume a minutes quota.
@@ -499,7 +499,7 @@ jobs:
 
   # Publication at tag v*: only the Godot packages (Windows .zip, Linux
   # .tar.gz) are published. Hand-written notes if docs/release-notes-<tag>.md
-  # exists, otherwise generated notes. A dashed version (v1.0-rc1) is a
+  # exists, otherwise generated notes. A dashed version (v1.0-rc2) is a
   # pre-release.
   release:
     if: startsWith(github.ref, 'refs/tags/v')

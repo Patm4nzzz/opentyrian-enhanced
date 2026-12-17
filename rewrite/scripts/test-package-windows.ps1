@@ -29,7 +29,7 @@
 # "ERROR:" in its output (same rule as scripts/godot-checked.sh).
 #
 # Usage: powershell -ExecutionPolicy Bypass -File rewrite\scripts\test-package-windows.ps1 `
-#           -Zip build\windows\OpenTyrian2000-Enhanced-v1.0-rc1-windows-x86_64.zip -Out docs\screenshots\export [-HeadlessOnly]
+#           -Zip build\windows\OpenTyrian2000-Enhanced-v1.0-rc2-windows-x86_64.zip -Out docs\screenshots\export [-HeadlessOnly]
 param(
     [Parameter(Mandatory = $true)][string]$Zip,
     [Parameter(Mandatory = $true)][string]$Out,

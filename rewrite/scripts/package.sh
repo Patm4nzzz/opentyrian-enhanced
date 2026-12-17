@@ -9,7 +9,7 @@
 #   + a .zip (Windows) and .tar.gz (Linux / Steam Deck) archive of each folder,
 #     named after the version of project.godot (application/config/version):
 #     OpenTyrian2000-Enhanced-<version>-windows-x86_64.zip and
-#     OpenTyrian2000-Enhanced-<version>-linux-x86_64.tar.gz, e.g. <version> = v1.0-rc1.
+#     OpenTyrian2000-Enhanced-<version>-linux-x86_64.tar.gz, e.g. <version> = v1.0-rc2.
 #     The folder inside each archive stays OpenTyrian2000-Enhanced/.
 #   build/macos/OpenTyrian2000 Enhanced.app (EXPERIMENTAL, --only=macos, macOS host
 #                                    only): universal app (x86_64 + arm64), GDExtension in
@@ -88,8 +88,8 @@ done
 
 # Single version: application/config/version of the project. The version fields of
 # the Windows executable (preset) must follow it, as four numbers: major.minor.patch.rc
-# (v1.0-rc1 -> 1.0.0.1; a final v1.0 -> 1.0.0.0). The archive names carry the version
-# with its "v" (release tag): OpenTyrian2000-Enhanced-v1.0-rc1-...
+# (v1.0-rc2 -> 1.0.0.2; a final v1.0 -> 1.0.0.0). The archive names carry the version
+# with its "v" (release tag): OpenTyrian2000-Enhanced-v1.0-rc2-...
 project_version="$(sed -n 's/^config\/version="v\{0,1\}\([^"]*\)"/\1/p' "$godot_dir/project.godot")"
 [ -n "$project_version" ] || { echo "config/version not found in project.godot" >&2; exit 1; }
 release="$name-v$project_version"
