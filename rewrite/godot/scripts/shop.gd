@@ -97,20 +97,6 @@ var _flash_clock := 0.0
 var _specs_open := false
 var _specs_key := false
 
-## Hover in a purchase list (MENU_UPGRADE_SUB) only applies once the pointer
-## has rested HOVER_DWELL_MS on the same row. Hovering there fits the item
-## live (money shown, power arrows, demo): leaving the list diagonally toward
-## the power arrows crossed the "None" / "Done" rows, which became the
-## selection, refunded the gun and hid the arrows (owner's bug, 2026-10-20).
-const HOVER_DWELL_MS := 150
-## Row waiting for its dwell (-1: none), when it was entered, and the menu it
-## belongs to.
-var _hover_pending := -1
-var _hover_since_ms := 0
-var _hover_menu := -1
-## Clock of the dwell (ms); tests replace it.
-var hover_clock: Callable = func() -> int: return Time.get_ticks_msec()
-
 ## Animated inner loop of JE_itemScreen (firing demonstration: setDelay(3),
 ## map: setDelay(2)): `_anim_step` draws one turn, presented afterwards.
 var _anim_step := Callable()
@@ -480,15 +466,14 @@ func handle_mouse(event: InputEvent) -> void:
 	var row: int = _shop.row_under_mouse(p.x, p.y, _shop_scroll)
 	if event is InputEventMouseMotion:
 		if not TyrianMouse.inactive and event.relative != Vector2.ZERO:
-			if int(_state.get("menu", 0)) == MENU_UPGRADE_SUB:
-				_hover_note(row, hover_clock.call())
-			else:
+			# Purchase list (MENU_UPGRADE_SUB): hovering does not select, only a
+			# click does. In the C every movement fitted the row under the pointer
+			# (money, power arrows, demo), so merely passing over a weapon chose it.
+			if int(_state.get("menu", 0)) != MENU_UPGRADE_SUB:
 				_apply_hover(row)
 		return
 	if not TyrianMouse.is_button_press(event):
 		return
-	# A click acts on its own row (or arrow): a pending hover is dropped.
-	_hover_pending = -1
 	# game_menu.c:JE_itemScreen: power arrows (front and rear weapons),
 	# tested outside the choices column, after the click on a row.
 	if row < 0 and _click_power_arrow(p):
@@ -519,33 +504,6 @@ func _apply_hover(row: int) -> void:
 		# State re-read: without it _render redrew the old selection.
 		_state = _shop.state()
 		_render()
-
-
-## Purchase list: the pointer is on `row` (-1 outside the choices column) at
-## `now` ms. A new row starts its dwell; the hover applies in `hover_tick`.
-func _hover_note(row: int, now: int) -> void:
-	var menu := int(_state.get("menu", 0))
-	if row != _hover_pending or menu != _hover_menu:
-		_hover_pending = row
-		_hover_since_ms = now
-		_hover_menu = menu
-	hover_tick(now)
-
-
-## Applies the pending hover once its row has been held HOVER_DWELL_MS
-## (called on each movement and each frame). Dropped if the menu changed or
-## the keyboard took over (mouseInactive).
-func hover_tick(now: int) -> void:
-	if _hover_pending < 0:
-		return
-	if TyrianMouse.inactive or _shop == null or int(_state.get("menu", 0)) != _hover_menu:
-		_hover_pending = -1
-		return
-	if now - _hover_since_ms < HOVER_DWELL_MS:
-		return
-	var row := _hover_pending
-	_hover_pending = -1
-	_apply_hover(row)
 
 
 ## Reading a cube with the mouse (game_menu.c:1262-1278, 1529-1532, 1597-1604):
@@ -1304,8 +1262,6 @@ func _draw_cube_text(cube: int) -> void:
 func _process(delta: float) -> void:
 	if _shop != null and _anim_delay > 0 and _anim_left != 0 and not _specs_open and not modal_active:
 		_anim_tick(delta)
-	if _hover_pending >= 0 and _shop != null and _help == null and not _specs_open and not modal_active:
-		hover_tick(hover_clock.call())
 	if _shop == null or _specs_open or modal_active or not idle:
 		_cube_clock = 0.0
 		return

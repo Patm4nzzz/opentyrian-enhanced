@@ -693,16 +693,13 @@ func test_buy_front_weapon_with_mouse_only() -> void:
 	var done_sel: int = shop.menus.current().items.size() + 1
 	var found_done := false
 	var yy := 40
+	# Purchase list: hovering does not select; find "Done" by its row.
 	for step in range(38):
 		yy = 40 + step * 4
-		Effects.game_viewport.push_input(_motion(220, yy))
-		await get_tree().process_frame
-		# Purchase list: the hover applies once the row is held (HOVER_DWELL_MS).
-		shop.hover_tick(int(shop.hover_clock.call()) + shop.HOVER_DWELL_MS)
-		if int(shop._state["menu"]) == shop.MENU_UPGRADE_SUB and int(shop._state["sel"]) == done_sel:
+		if int(shop._shop.row_under_mouse(220, yy, shop._shop_scroll)) == done_sel:
 			found_done = true
 			break
-	assert_bool(found_done).override_failure_message("'Done' row not found on hover").is_true()
+	assert_bool(found_done).override_failure_message("'Done' row not found").is_true()
 	if found_done:
 		await _click(shop, 220, yy)
 		assert_int(int(shop._state["menu"])).override_failure_message("'Done' did not confirm the purchase").is_equal(1)
