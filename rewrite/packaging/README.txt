@@ -15,7 +15,7 @@ library (tyrian_godot.dll / libtyrian_godot.so), data/ and upscaled/ next to
 the executable. Without upscaled/ the "HD (AI)" graphics mode is not offered.
 The "lite" download has no upscaled/ folder: to add the HD (AI) mode, get the
 HD pack of the same release (OpenTyrian2000-Enhanced-<version>-hd-pack.zip,
-with the same version as this download, e.g. v1.0-rc1) and extract
+with the same version as this download, e.g. v1.0-rc2) and extract
 it into this folder (see HD-PACK-README.txt in the pack).
 
 Basic controls
