@@ -26,6 +26,9 @@ class FakeSim:
 		set_calls.append(v)
 		pt = v
 
+	func kill_slowmo_speed() -> float:
+		return -1.0
+
 
 func test_visual_fx_change_reaches_the_running_level() -> void:
 	var saved: int = Game.processor_type
