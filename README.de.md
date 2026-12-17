@@ -81,7 +81,7 @@ Noch nicht moddbar: Levelkarten (Kacheln), Musik, Soundeffekte und die Palette. 
 
 ## ⬇️ Download
 
-> **[v1.0-rc2](https://github.com/Patm4nzzz/opentyrian-enhanced/releases/tag/v1.0-rc2)**, der zweite Release Candidate, behebt die zu v1.0-rc1 gemeldeten Fehler: Das ganze Spiel lässt sich von Anfang bis Ende durchspielen. Probier es aus und sag uns, was dir auffällt ([Versionshinweise](docs/release-notes-v1.0-rc2.md), auf Englisch).
+> **[v1.0-rc2](https://github.com/Patm4nzzz/opentyrian-enhanced/releases/tag/v1.0-rc2)**, der zweite Release Candidate: Das ganze Spiel lässt sich von Anfang bis Ende durchspielen. Probier es aus und sag uns, was dir auffällt ([Versionshinweise](docs/release-notes-v1.0-rc2.md), auf Englisch).
 
 | Download | Größe | |
 |---|---:|---|

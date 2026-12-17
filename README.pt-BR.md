@@ -81,7 +81,7 @@ Ainda não é possível modificar: os mapas das fases (tiles), a música, os efe
 
 ## ⬇️ Baixar
 
-> **[v1.0-rc2](https://github.com/Patm4nzzz/opentyrian-enhanced/releases/tag/v1.0-rc2)**, a segunda versão candidata, corrige os bugs relatados na v1.0-rc1: o jogo inteiro pode ser jogado do início ao fim. Experimente e conte o que encontrar ([notas da versão](docs/release-notes-v1.0-rc2.md), em inglês).
+> **[v1.0-rc2](https://github.com/Patm4nzzz/opentyrian-enhanced/releases/tag/v1.0-rc2)**, a segunda versão candidata: o jogo inteiro pode ser jogado do início ao fim. Experimente e conte o que encontrar ([notas da versão](docs/release-notes-v1.0-rc2.md), em inglês).
 
 | Download | Tamanho | |
 |---|---:|---|

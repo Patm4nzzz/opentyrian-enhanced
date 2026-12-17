@@ -81,7 +81,7 @@ Non ancora modificabili con le mod: le mappe dei livelli (tile), la musica, gli 
 
 ## ⬇️ Scarica
 
-> **[v1.0-rc2](https://github.com/Patm4nzzz/opentyrian-enhanced/releases/tag/v1.0-rc2)**, la seconda release candidate, corregge i bug segnalati sulla v1.0-rc1: si può giocare l’intero gioco dall’inizio alla fine. Provala e dicci cosa trovi ([note di rilascio](docs/release-notes-v1.0-rc2.md), in inglese).
+> **[v1.0-rc2](https://github.com/Patm4nzzz/opentyrian-enhanced/releases/tag/v1.0-rc2)**, la seconda release candidate: si può giocare l’intero gioco dall’inizio alla fine. Provala e dicci cosa trovi ([note di rilascio](docs/release-notes-v1.0-rc2.md), in inglese).
 
 | Download | Dimensione | |
 |---|---:|---|
