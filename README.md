@@ -126,6 +126,7 @@ Setup → Key Bindings changes the keys. At the title screen: **M** for side mod
 ## 🙏 Credits & licence
 
 - **Tyrian** and **Tyrian 2000** © Eclipse Software, published by Epic MegaGames; the game data has been freeware since 2004.
+- Original **Tyrian** art by Daniel Cook ([Lostgarden.com](https://lostgarden.com/)); his “Tyrian ships and tiles” collection is licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/us/).
 - Based on **[OpenTyrian](https://github.com/opentyrian/opentyrian)** by The OpenTyrian Development Team, through its Tyrian 2000 fork OpenTyrian2000.
 - **Enhanced Edition** by Patm4nzzz. Independent community project, not affiliated with or endorsed by Eclipse Software or Epic Games.
 

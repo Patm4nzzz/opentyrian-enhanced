@@ -126,6 +126,7 @@ Options → Raccourcis permet de changer les touches. Sur l'écran-titre : **M*
 ## 🙏 Crédits et licence
 
 - **Tyrian** et **Tyrian 2000** © Eclipse Software, édités par Epic MegaGames ; les données du jeu sont gratuites (freeware) depuis 2004.
+- Graphismes d'origine de **Tyrian** par Daniel Cook ([Lostgarden.com](https://lostgarden.com/)) ; sa collection « Tyrian ships and tiles » est sous licence [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/us/).
 - Fondé sur **[OpenTyrian](https://github.com/opentyrian/opentyrian)** de The OpenTyrian Development Team, par l'intermédiaire de son fork Tyrian 2000, OpenTyrian2000.
 - **Enhanced Edition** par Patm4nzzz. Projet communautaire indépendant, sans lien avec Eclipse Software ni Epic Games et sans leur approbation.
 

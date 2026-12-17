@@ -313,6 +313,7 @@ exit 0
             "midi",
             "NOT INCLUDED",
             "rustysynth",
+            "Daniel Cook",
         ):
             self.assertIn(term, notice)
 

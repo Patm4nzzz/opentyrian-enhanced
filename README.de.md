@@ -126,6 +126,7 @@ Unter Einstellungen → Tastenbelegung änderst du die Tasten. Auf dem Titelbild
 ## 🙏 Danksagungen und Lizenz
 
 - **Tyrian** und **Tyrian 2000** © Eclipse Software, veröffentlicht von Epic MegaGames; die Spieldaten sind seit 2004 Freeware.
+- Originalgrafik von **Tyrian** von Daniel Cook ([Lostgarden.com](https://lostgarden.com/)); seine Sammlung „Tyrian ships and tiles“ steht unter [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/us/).
 - Basiert auf **[OpenTyrian](https://github.com/opentyrian/opentyrian)** von The OpenTyrian Development Team, über dessen Tyrian-2000-Fork OpenTyrian2000.
 - **Enhanced Edition** von Patm4nzzz. Unabhängiges Community-Projekt, weder mit Eclipse Software noch mit Epic Games verbunden oder von ihnen unterstützt.
 

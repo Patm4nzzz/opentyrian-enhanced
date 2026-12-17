@@ -10,6 +10,7 @@ version of this page in `DATA-NOTICES.txt` (written by
 | Item | Status |
 |---|---|
 | Tyrian 2000 data (`*.lvl`, `levels*.dat`, `*.hdt`, `*.shp`, `shapes*.dat`, `palette.dat`, `music.mus`, `*.snd`, `*.pic`…) | Freeware since 2004, with no written licence in the repository; not covered by the code's GPL. |
+| Tyrian art (ships, tiles) | By Daniel Cook. His "Tyrian ships and tiles" collection (lostgarden.com, 2007) is under CC BY 3.0 (Lost Garden License), which asks for a visible credit: given in the README and in `DATA-NOTICES.txt`. The shop and cutscene art are not part of that collection. |
 | `data/soundfont.sf2` (TimGM6mb, Tim Brechbill) | GPL v2. Licence and copyright notice in `rewrite/licenses/TimGM6mb-LICENSE.txt`, copied into the packages' `licenses/` folder. Played for the MIDI music (ADR 0130). |
 | `data/midi/*.mid` (41) | Third-party transcriptions (karlsitretro.com) of the music by Alexander Brandon and Andreas Molnar; no licence included, rights not verified. Played at the player's choice (ADR 0130) and copied into the packages, with the mention in `DATA-NOTICES.txt`. |
 | HD (AI) images (`upscaled/`) | Derived from the freeware data by the 4x-PixelPerfectV4 model (WTFPL), run with spandrel (MIT) and PyTorch (BSD). |

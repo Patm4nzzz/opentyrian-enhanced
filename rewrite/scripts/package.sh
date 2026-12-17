@@ -250,6 +250,8 @@ copy_data() {
         'No written licence for the data is held in this repository; this package is not a redistribution clearance.' \
         'Before any redistribution, check the permissions and credits with the rights holders.' \
         'Imported images, sounds and music, and the optional HD output, derive from this data.' \
+        'Tyrian art: by Daniel Cook (Lostgarden.com); his "Tyrian ships and tiles" collection is under' \
+        'CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/us/).' \
         'data/midi/*.mid (MIDI music, Setup > Sound): third-party transcriptions (karlsitretro.com) of the music by' \
         'Alexander Brandon and Andreas Molnar; third-party licence NOT INCLUDED, rights not verified.' \
         'data/soundfont.sf2: TimGM6mb SoundFont (Tim Brechbill, David Bolton), GPL v2: licence text and' \

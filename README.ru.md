@@ -126,6 +126,7 @@ Tyrian — культовый вертикальный скролл-шутер 1
 ## 🙏 Авторы и лицензия
 
 - **Tyrian** и **Tyrian 2000** © Eclipse Software, издатель — Epic MegaGames; с 2004 года данные игры распространяются бесплатно (freeware).
+- Оригинальная графика **Tyrian** — Daniel Cook ([Lostgarden.com](https://lostgarden.com/)); его набор «Tyrian ships and tiles» распространяется по лицензии [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/us/).
 - Основано на **[OpenTyrian](https://github.com/opentyrian/opentyrian)** от The OpenTyrian Development Team, через его форк для Tyrian 2000 — OpenTyrian2000.
 - **Enhanced Edition** — автор Patm4nzzz. Независимый проект сообщества, не связанный с Eclipse Software и Epic Games и не одобренный ими.
 
